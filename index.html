@@ -3,113 +3,234 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chase Franklin Consulting</title>
+    <title>Chase Franklin</title>
     <meta
       name="description"
-      content="Software solutions consulting focused on AI strategy, implementation, and measurable business outcomes."
+      content="Listening. Exploring. Making Great Things. Software solutions, AI strategy, and implementation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500&display=swap"
+      rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #f5f3ee;
-        --text: #1e1c1a;
-        --muted: #5f574f;
-        --card: #fffdfa;
-        --accent: #9a5a2b;
-        --border: #d9d1c6;
+        --page-bg: #f8f8f4;
+        --text: #111111;
+        --line: #d7d7d1;
+        --button-bg: #111111;
+        --button-text: #f8f8f4;
+        --font-display: "Sora", sans-serif;
+        --font-body: "Sora", sans-serif;
+        --page-padding: clamp(1.25rem, 3vw, 2.5rem);
+        --headline-size: clamp(3rem, 9vw, 8.5rem);
+        --marquee-size: clamp(2.2rem, 7vw, 6rem);
+        --button-size: 0.98rem;
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html {
+        background: var(--page-bg);
+      }
+
       body {
         margin: 0;
-        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-        color: var(--text);
-        background:
-          radial-gradient(circle at 20% 20%, #e9dfd2 0, transparent 40%),
-          radial-gradient(circle at 80% 0%, #f0e4d5 0, transparent 35%),
-          var(--bg);
         min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
+        min-height: 100svh;
+        background: var(--page-bg);
+        color: var(--text);
+        font-family: var(--font-body);
       }
 
-      main {
-        width: min(760px, 100%);
-        background: color-mix(in srgb, var(--card) 92%, white 8%);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        padding: clamp(1.5rem, 4vw, 3rem);
-        box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+      a {
+        color: inherit;
       }
 
-      .eyebrow {
-        letter-spacing: 0.16em;
+      .page {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        padding: var(--page-padding);
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .mark {
+        margin: 0;
+        font-size: 0.86rem;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        font-size: 0.78rem;
-        color: var(--muted);
-        margin: 0 0 0.75rem;
+      }
+
+      .contact {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0.85rem 1.25rem;
+        border: 1px solid var(--text);
+        border-radius: 999px;
+        background: var(--button-bg);
+        color: var(--button-text);
+        text-decoration: none;
+        font-size: var(--button-size);
+        letter-spacing: 0.01em;
+        transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+      }
+
+      .contact:hover,
+      .contact:focus-visible {
+        background: transparent;
+        color: var(--text);
+        transform: translateY(-1px);
+      }
+
+      .hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: clamp(2rem, 5vw, 4rem);
+        padding: clamp(3.5rem, 10vw, 8rem) 0 clamp(2rem, 6vw, 4rem);
+      }
+
+      .headline-wrap {
+        max-width: min(1200px, 92vw);
       }
 
       h1 {
         margin: 0;
-        font-size: clamp(2rem, 5vw, 3.3rem);
-        line-height: 1.05;
+        font-family: var(--font-display);
+        font-size: var(--headline-size);
+        line-height: 0.94;
+        letter-spacing: -0.07em;
+        font-weight: 500;
+        text-wrap: balance;
       }
 
-      p {
-        margin: 1.15rem 0 0;
-        font-size: clamp(1rem, 2.2vw, 1.2rem);
-        line-height: 1.65;
-        color: var(--muted);
-        max-width: 58ch;
+      .marquee {
+        position: relative;
+        width: calc(100% + (var(--page-padding) * 2));
+        margin-left: calc(var(--page-padding) * -1);
+        overflow: hidden;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 1rem 0;
       }
 
-      .cta {
-        margin-top: 2rem;
-        display: inline-flex;
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        will-change: transform;
+        animation: scroll-loop 22s linear infinite;
+      }
+
+      .marquee-group {
+        display: flex;
+        flex-shrink: 0;
         align-items: center;
-        gap: 0.5rem;
-        text-decoration: none;
-        color: white;
-        background: var(--accent);
-        padding: 0.8rem 1rem;
-        border-radius: 10px;
-        font-weight: 600;
-        transition: transform 180ms ease, box-shadow 180ms ease;
       }
 
-      .cta:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 18px rgb(154 90 43 / 0.28);
+      .marquee-text {
+        flex-shrink: 0;
+        margin: 0;
+        padding-right: 1.5rem;
+        font-family: var(--font-display);
+        font-size: var(--marquee-size);
+        line-height: 1;
+        letter-spacing: -0.06em;
+        white-space: nowrap;
       }
 
-      footer {
-        margin-top: 1.5rem;
-        font-size: 0.9rem;
-        color: var(--muted);
+      .divider {
+        flex-shrink: 0;
+        width: clamp(2.5rem, 8vw, 5rem);
+        height: 1px;
+        margin-right: 1.5rem;
+        background: var(--text);
+        opacity: 0.7;
       }
 
-      @media (max-width: 600px) {
-        body {
-          padding: 1rem;
+      @keyframes scroll-loop {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        h1 {
+          line-height: 0.98;
+          letter-spacing: -0.065em;
+        }
+
+        .marquee {
+          padding: 0.85rem 0;
+        }
+
+        .marquee-track {
+          animation-duration: 18s;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .contact {
+          transition: none;
+        }
+
+        .marquee-track {
+          animation: none;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">Chase Franklin</p>
-      <h1>Software solutions with practical AI strategy and implementation.</h1>
-      <p>
-        I help teams design and ship custom software, then apply AI where it creates real
-        operational leverage. From roadmap to implementation, I partner directly with leaders
-        who need senior technical execution.
-      </p>
-      <a class="cta" href="mailto:chase@chasefranklin.co">Start a conversation</a>
-      <footer>Based in the U.S. • Available for select client engagements</footer>
+    <main class="page">
+      <header class="topbar">
+        <p class="mark">Chase Franklin</p>
+        <a class="contact" href="mailto:chase@chasefranklin.co">Contact</a>
+      </header>
+
+      <section class="hero" aria-label="Introduction">
+        <div class="headline-wrap">
+          <h1>Listening. Exploring. Making Great Things.</h1>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <p class="marquee-text">Listening. Exploring. Making Great Things.</p>
+              <span class="divider"></span>
+              <p class="marquee-text">Listening. Exploring. Making Great Things.</p>
+              <span class="divider"></span>
+            </div>
+            <div class="marquee-group">
+              <p class="marquee-text">Listening. Exploring. Making Great Things.</p>
+              <span class="divider"></span>
+              <p class="marquee-text">Listening. Exploring. Making Great Things.</p>
+              <span class="divider"></span>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
